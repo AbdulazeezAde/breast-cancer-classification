@@ -81,7 +81,8 @@ export default function Home() {
     try {
       const fd = new FormData();
       fd.append("file", file);
-      const res = await fetch("http://127.0.0.1:8000/predict", {
+      const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
+      const res = await fetch(`${apiUrl}/predict`, {
         method: "POST",
         body: fd,
       });
@@ -90,7 +91,7 @@ export default function Home() {
       else setResult(data);
     } catch {
       setError(
-        "Cannot reach the API. Make sure the server is running on http://127.0.0.1:8000"
+        "Cannot reach the API. Make sure the server is running and the API URL is configured correctly."
       );
     } finally {
       setLoading(false);
