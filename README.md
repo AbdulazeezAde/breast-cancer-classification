@@ -1,3 +1,14 @@
+create venv
+
+```
+pip install -r requirements.txt
+```
+
+run 
+```
+uvicorn main:app --reload --host 127.0.0.1 --port 8000
+```
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started
