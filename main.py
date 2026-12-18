@@ -1,10 +1,20 @@
 from fastapi import FastAPI, UploadFile, File
+from fastapi.middleware.cors import CORSMiddleware
 import onnxruntime as ort
 import numpy as np
 from PIL import Image
 import io
 
 app = FastAPI(title="Breast Cancer Classification ONNX API")
+
+# Enable CORS for all origins (allow requests from anywhere)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],  # Allow all origins (you can restrict this later)
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 # Load ONNX model
 session = ort.InferenceSession("model.onnx", providers=["CPUExecutionProvider"])

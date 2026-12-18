@@ -45,3 +45,10 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+
+Model  Epochs run  Best val acc  Best val loss
+0  CustomCNN          67      0.822785       0.431125
+1  ResNet50          45      0.936709       0.210131
+2  VGG19          59      0.917722       0.237844
+3  MobileNetV2          38      0.876582       0.595163
